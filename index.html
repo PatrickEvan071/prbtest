@@ -71,7 +71,7 @@ const $=id=>document.getElementById(id);
 const matches=q=>q.trim().length<3?[]:DRUGS.filter(d=>d[0].toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()));
 const units=['tablet','kapsul','iu','ml','cc','injeksi','semprot'];
 let records=[], editing=-1, mobileCount=1;
-const LIVE_ENDPOINT='https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+const LIVE_ENDPOINT='https://script.google.com/macros/s/AKfycbxTB-HaaJi_bnpaEcxgDKGtd_g0VPIskJZ08U6bl3iv5jdHdjdne9iJ-3rcIx-ct32unQ/exec';
 const STORAGE_KEY='prb_jan_2027_records_v1';
 const SUBMITTER_KEY='prb_jan_2027_submitter_v1';
 const isAdminView=new URLSearchParams(location.search).get('admin')==='1';
