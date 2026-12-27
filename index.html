@@ -85,7 +85,7 @@ function loadLocal(){
  }catch(_){}
 }
 async function syncRecordLive(record,submitter){
- if(!LIVE_ENDPOINT||LIVE_ENDPOINT.includes('YOUR_DEPLOYMENT_ID'))return {ok:false,skipped:true};
+ if(!LIVE_ENDPOINT||LIVE_ENDPOINT.includes('AKfycbxTB-HaaJi_bnpaEcxgDKGtd_g0VPIskJZ08U6bl3iv5jdHdjdne9iJ-3rcIx-ct32unQ'))return {ok:false,skipped:true};
  const res=await fetch(LIVE_ENDPOINT,{
   method:'POST',
   headers:{'Content-Type':'text/plain;charset=utf-8'},
