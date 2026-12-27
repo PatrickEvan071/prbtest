@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Input PRB Januari 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#19354a;font:15px "Segoe UI",Arial,sans-serif}
+main{max-width:1250px;margin:auto;padding:24px}header{background:#193b52;color:white;padding:24px 28px;border-radius:15px;margin-bottom:18px}
+h1{font-size:26px;margin:0 0 5px}h2{font-size:19px;margin:0 0 15px}p{margin:5px 0;line-height:1.5}
+section{background:white;border:1px solid #d3e0e5;border-radius:14px;padding:20px;margin-bottom:16px}
+.fields{display:grid;grid-template-columns:1.5fr 1fr 1.5fr 1.2fr;gap:14px}label{display:block;font-weight:600}
+input,select,button{font:inherit}input,select{border:1px solid #b8cbd3;border-radius:7px;padding:9px;background:#fff;color:#19354a;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid #128b80;outline-offset:1px}
+button{border:0;background:#087f75;color:white;font-weight:600;padding:10px 16px;border-radius:8px;cursor:pointer}
+button.secondary{background:#e4eef1;color:#193b52}button:disabled{opacity:.5;cursor:default}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left}th{background:#315e70;color:white;font-weight:600;padding:9px}td{border-bottom:1px solid #d9e5e9;padding:6px;vertical-align:top}
+.entry{table-layout:fixed;min-width:840px}.entry td{vertical-align:middle}.entry input,.entry select{padding:7px 5px}.entry .drug{position:relative}
+.choices{position:absolute;top:calc(100% - 4px);left:6px;right:6px;z-index:20;background:white;border:1px solid #90aaaF;border-radius:7px;box-shadow:0 8px 22px #193b5230;max-height:235px;overflow:auto}
+.choices[hidden]{display:none}.choices{position:fixed;left:auto;right:auto;top:auto;z-index:1000}.option{padding:9px 10px;cursor:pointer;border-bottom:1px solid #e2eaee;overflow-wrap:anywhere}.option:hover,.option.active{background:#d8efea}
+.hint{color:#506b7a;font-size:13px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px;align-items:center}
+.restriction{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;color:#456273}
+.limitNote{font-size:12px;color:#076c60;margin-top:5px;overflow-wrap:anywhere}.limitNote.warn{color:#a34b08}
+.limitAlert{border:2px solid #bd2214!important;border-radius:7px;color:#461000!important;font-weight:800!important;background:#ffd34d!important;animation:limitPulse 1.8s ease-in-out infinite}
+.limitNote.limitAlert{padding:6px;line-height:1.3}
+#status.limitAlert{padding:8px 12px}
+@keyframes limitPulse{0%,100%{background-color:#ffd34d}50%{background-color:#ff9272}}
+@media(prefers-reduced-motion:reduce){.limitAlert{animation:none}}
+#status{color:#076c60;font-weight:600}#recap td{overflow-wrap:anywhere;white-space:pre-wrap}
+.mobileActions{display:none}
+@media(max-width:0px){
+ main{padding:10px}.fields{grid-template-columns:1fr;gap:10px}section{padding:12px}
+ input,select{font-size:16px;min-height:42px}button{min-height:42px}
+ #entryScroll{overflow:visible}
+ .entry,.entry tbody{display:block;min-width:0;width:100%}.entry thead,.entry colgroup{display:none}
+ .entry tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;margin:12px 0;border:1px solid #cbdde3;border-radius:12px;background:#f8fbfc}
+ .entry tbody tr.mobileUnused{display:none}
+ .entry td{display:block;border:0;padding:0;min-width:0}
+ .entry td::before{content:attr(data-label);display:block;font-size:13px;font-weight:700;margin-bottom:4px;color:#315e70}
+ .entry tr::before{content:attr(data-title);grid-column:1/-1;font-size:16px;font-weight:700;color:#193b52}
+ .entry td:nth-child(3){display:none}
+ .entry .drug,.entry .restriction{grid-column:1/-1}
+ .entry .choices{position:absolute;left:0!important;top:100%!important;width:100%!important;max-height:190px!important}
+ .option{padding:11px 9px}
+ .mobileActions{display:flex;gap:8px;align-items:center;margin:10px 0}
+ #recap,#recap tbody{display:block;width:100%}#recap thead{display:none}
+ #recap tr{display:block;border:1px solid #cbdde3;border-radius:9px;margin:10px 0;padding:8px}
+ #recap td{display:grid;grid-template-columns:95px minmax(0,1fr);gap:7px;padding:5px;border:0}
+ #recap td::before{content:attr(data-label);font-weight:700;color:#315e70}
+}
+</style>
+<main>
+<datalist id="quantityUnits"><option value="tablet"><option value="kapsul"><option value="pen"><option value="botol"><option value="fls"><option value="ampul"><option value="tabung"><option value="can"><option value="cartridge"></datalist>
+<header><h1>Input data PRB</h1><p>Periode Januari 2027</p><p id="ready" class="hint" style="color:#fff">Jika formulir tidak merespons, unduh dan buka file HTML dengan browser, bukan pratinjau aplikasi.</p></header>
+<noscript><p class="limitAlert">JavaScript diperlukan untuk memilih obat dan menyimpan resep. Buka file di browser yang mendukung JavaScript.</p></noscript>
+<section><h2>Data pasien</h2><div class="fields">
+<label>Nama pasien<input id="patient" autocomplete="off"></label>
+<label>No. kartu<input id="card" type="text" autocomplete="off"></label>
+<label>Diagnosa<input id="diagnosis" autocomplete="off"></label><label>Petugas / Sumber<input id="submitter" autocomplete="off" placeholder="Nama / apotek"></label></div></section>
+<section><h2>Daftar obat</h2><p class="hint">Ketik minimal 3 huruf pada Nama obat. Pilih saran di bawah kolom atau lanjutkan input manual. Maksimal 10 obat.</p>
+<div class="scroll" id="entryScroll"><table class="entry"><colgroup><col style="width:36%"><col style="width:9%"><col style="width:3%"><col style="width:9%"><col style="width:10%"><col style="width:12%"><col style="width:11%"><col style="width:10%"></colgroup>
+<thead><tr><th>Nama obat</th><th>Kali/hari</th><th>×</th><th>Dosis</th><th>Satuan</th><th>Jumlah</th><th>Satuan jumlah</th><th>Restriksi</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="mobileActions"><button id="addMedicine" class="secondary">+ Tambah obat</button><span id="medicineCount" class="hint"></span></div>
+<div class="actions"><button id="save">Simpan resep</button><button id="cancel" class="secondary" hidden>Batal edit</button><span id="status" role="status"></span></div>
+<p class="hint">Jumlah tablet/kapsul terisi otomatis untuk 30 hari. Batas bulanan yang jelas diterapkan sesuai restriksi. Periksa juga restriksi bersyarat dan kesesuaian satuan.</p></section>
+<section><h2>Rekap PRB</h2><div class="actions"><button id="export">Unduh rekap Excel (.xlsx)</button><button id="backup" class="secondary">Simpan cadangan</button><button id="restore" class="secondary">Buka cadangan</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div>
+<div class="scroll"><table id="recap"><thead><tr><th>No.</th><th>Nama pasien</th><th>No. kartu</th><th>Diagnosa</th><th>Obat PRB</th><th>Signa</th><th>Jumlah</th><th>Satuan</th><th>Aksi</th></tr></thead><tbody></tbody></table></div>
+<p class="hint">Data tersimpan selama halaman ini terbuka. Unduh rekap sebelum menutup halaman. File diproses di perangkat ini.</p></section>
+</main>
+<script>
+const DRUGS=[["Akarbose 100 SK tab 100 mg","Maks 90 tab/bln"],["Akarbose 50 SK tab 50 mg","Maks 90 tab/bln"],["Alopurinol 100 SK tab 100 mg","Tidak untuk nyeri akut. Maks 30 tab/bln"],["Amiodaron 200 SK tab 200 mg","Maks 30 tab/bln"],["Amitriptilin 25 SK tab sal 25 mg","Maks 60 tab/bulan."],["Amlodipin 10 SK tab 10 mg","Untuk angina dengan bradiaritmia dan antihipertensi. Maks. 30 tab/bln"],["Amlodipin 5 SK tab 5 mg","a. Untuk angina dengan bradiaritmia; b. untuk antihipertensi. Maks 30 tab/bulan"],["Analog Insulin Basal, insulin detemir inj 100 IU/mL","Sesuai Fornas. Dalam kondisi tertentu, Dokter di Faskes Tk. 1 dapat melakukan penyesuaian dosis insulin hingga 20 IU/hari."],["Analog Insulin Basal, insulin glargine inj 100 IU/mL","Sesuai Fornas. Dalam kondisi tertentu, Dokter di Faskes Tk. 1 dapat melakukan penyesuaian dosis insulin hingga 20 IU/hari."],["Analog Insulin Campuran, Co-formulation 70% insulin degludec dan 30% insulin aspart inj 100 IU/mL","Sesuai Fornas. Dalam kondisi tertentu, Dokter di Faskes Tk. 1 dapat melakukan penyesuaian dosis insulin hingga 20 IU/hari."],["Analog Insulin Campuran, kombinasi 50% insulin protamine lispro dan 50% insulin lispro inj 100 IU/mL","Sesuai Fornas. Dalam kondisi tertentu, Dokter di Faskes Tk. 1 dapat melakukan penyesuaian dosis insulin hingga 20 IU/hari."],["Analog Insulin Campuran, kombinasi 70% insulin protamine aspart dan 30% insulin aspart inj 100 IU/mL","Sesuai Fornas. Dalam kondisi tertentu, Dokter di Faskes Tk. 1 dapat melakukan penyesuaian dosis insulin hingga 20 IU/hari."],["Analog Insulin Campuran, kombinasi 75% insulin protamine lispro dan 25% insulin lispro inj 100 IU/mL","Sesuai Fornas. Dalam kondisi tertentu, Dokter di Faskes Tk. 1 dapat melakukan penyesuaian dosis insulin hingga 20 IU/hari."],["Analog Insulin Prandial, insulin aspart inj 100 IU/mL, Penfill","Sesuai Fornas. Dalam kondisi tertentu, Dokter di Faskes Tk. 1 dapat melakukan penyesuaian dosis insulin hingga 20 IU/hari."],["Analog Insulin Prandial, insulin glulisin inj 100 IU/mL, Penfill","Sesuai Fornas. Dalam kondisi tertentu, Dokter di Faskes Tk. 1 dapat melakukan penyesuaian dosis insulin hingga 20 IU/hari."],["Aripiprazol 10 SK tab dispersible 10 mg","Hanya dapat diresepkan oleh Dokter Spesialis Kesehatan Jiwa, neurologi, neurologi anak. Maks 15 mg/hari."],["Aripiprazol 15 SK tab dispersible 15 mg","Hanya dapat diresepkan oleh Dokter Spesialis Kesehatan Jiwa, neurologi, neurologi anak. Maks 15 mg/hari."],["Asam asetilsalisilat (asetosal) 100 SK tab 100 mg","Maks 30 tab/bln"],["Asam asetilsalisilat (asetosal) 80 SK tab 80 mg","Maks. 30 tab/bln"],["Atenolol 100 SK tab 100 mg","Maks 30 tab/bulan"],["Atenolol 50 SK tab 50 mg","Maks. 30 tab per bulan"],["Atorvastatin 10 SK tab 10 mg","Maks pemberian selama 3 bln.Px ASCVD (post PCI, CABG, stroke iskemi dan/atau PAD, pasca infark) yang dibuktikan dengan EKG atau MSCT atau riwayat angiografi. Target LDL adalah = 70 mg/dL, yang harus diperiksa setiap 3 bulan. Maks 30 tab/bln"],["Atorvastatin 20 SK tab 20 mg","Maks pemberian adalah selama 3 bulan.Pasien ASCVD (post PCI, CABG, stroke iskemi dan/atau PAD, pasca infark) yang dibuktikan dengan EKG atau MSCT atau riwayat angiografi. Target LDL adalah = 70 mg/dL, yang harus diperiksa setiap 3 bulan. Maks 60 tab/bul"],["Bisoprolol 10 SK tab 10 mg","a. Untuk kasus HT. Pemberian obat antihipertensi harus didasarkan pada prinsip dosis titras. b. untuk gagal jantung kronis dgn penurunan fs ventrikular sistolik yang sd terkompensasi. Maks 30 tab/bln"],["Bisoprolol 2,5 SK tab 2,5 mg","a. Untuk kasus HT. Pemberian obat antihipertensi harus didasarkan pada prinsip dosis titrasi, mulai dari dosis terkecil hingga tercapai dosis dengan outcome tekanan darah terbaik. b. untuk gagal jantung kronis dgn penurunan fs ventrikular sistolik yang sd"],["Bisoprolol 5 SK tab 5 mg","a. Untuk kasus HT. Pemberian obat antihipertensi harus didasarkan pada prinsip dosis titrasi, mulai dr dosis terkecil hingga tercapai dosis dengan outcome tekanan darah terbaik. b. utk ggl jantung kronis dgn penurunan fs ventrikular sistolik yang sdh terk"],["Budesonid 200 SK inh 100 dosis","Asma persisten berat : 2 tbg/bln"],["Budesonid 200 SK inh 200 dosis","Asma persisten berat : 1 tbg/bln"],["Deksametason 0,5 SK tab 0,5 mg",""],["Digoksin 0.25 SK tab 0,25 mg","Hanya untuk gagal jantung dengan atrial fibrilasi atau sinus takikardia. Maks 30 tab/bln"],["Diltiazem 100 SK kap 100 mg","Pemberian obat antihipertensi harus didasarkan pada prinsip dosis titrasi, mulai dari dosis terkecil hingga tercapai dosis dengan outcome tekanan darah terbaik. Maks 30 kaps/bulan"],["Diltiazem 200 SK kap 200 mg","Pemberian obat antihipertensi harus didasarkan pada prinsip dosis titrasi, mulai dari dosis terkecil hingga tercapai dosis dengan outcome tekanan darah terbaik. Maks 30 kaps/bulan"],["Diltiazem 30 SK tab 30 mg","Pemberian obat antihipertensi harus didasarkan pada prinsip dosis titrasi, mulai dari dosis terkecil hingga tercapai dosis dengan outcome tekanan darah terbaik. Maks 90 tab/bulan"],["Fenitoin 100 SK kap 100 mg","Maks 120 kaps/bulan"],["Fenitoin 30 SK tab 30 mg","Maks 90 tab/bulan"],["Fenobarbital 100 SK tab 100 mg","Maks 120 tab/bulan."],["Fenobarbital 30 SK tab 30 mg","Maks 120 tab/bulan."],["Fenoterol HBr 0,1 SK btl 50 mL","Hanya untuk serangan asma akut. Maks 1 tbg/bulan"],["Fenoterol HBr 100 SK inh 100 mcg/puff","Hanya untuk serangan asma akut. Maks 1 tbg/2 bulan"],["Flufenazin 25 SK inj 25/mL","Hanya untuk rumatan pada pasien skizofrenia. Maks 1 amp/2 minggu"],["Fluoxetine HCl 10 SK kaps 10 mg","PRB maks 60 kaps/bulan. Kronis untuk antidepresi : 60 kaps/bulan, antiobsesi kompulsi 30 kaps/bulan"],["Fluoxetine HCl 20 SK kaps 20 mg","PRB maks 60 kaps/bulan. Kronis untuk antidepresi : 60 kaps/bulan, antiobsesi kompulsi 120 kaps/bulan"],["Flutikason propionat 50 SK MDI/ aerosol 50 mcg/dosis","Untuk rumatan asma (Tidak untuk serangan asma akut). Maks 2 can perbulan"],["fluvoksamin 100 SK tab sal selaput 100 mg","Hanya boleh diresepkan oleh SpKj. Dosis awal: 50 mg/hari (3-5 hari);Dosis rumatan: maks 300 mg/hari."],["fluvoksamin 50 SK tab sal selaput 50 mg","Hanya boleh diresepkan oleh SpKj. Dosis awal: 50 mg/hari (3-5 hari);Dosis rumatan: maks 300 mg/hari."],["Furosemid 40 SK tab 40 mg","Maks 120 tab/bulan."],["Glibenklamid 2.5 SK tab 2.5 mg","Dosis maks 15 mg per hari. Maks 90 tab/bulan."],["Glibenklamid 5 SK tab 5 mg","Dosis maks 15 mg per hari. Maks 90 tab/bulan."],["Gliklazid 30 SK tab 30 mg","Maks 30 tab/bln"],["Gliklazid 60 SK tab 60 mg","Maks 30 tab/bln"],["Gliklazid 80 SK tab 80 mg","Maks 60 tab/bln"],["Glikuidon 30 SK tab 30 mg","Maks 90 tab/bulan."],["Glimepirid 1 SK tab 1 mg","Maks 60 tab/bulan."],["Glimepirid 2 SK tab 2 mg","Maks 60 tab/bulan."],["Glimepirid 3 SK tab 3 mg","Maks 60 tab/bulan."],["Glimepirid 4 SK tab 4 mg","Maks 30 tab/bln"],["Glipizide 10 SK tab 10 mg","Maks 90 tab/bln"],["Glipizide 5 SK tab 5 mg","Maks 90 tab/bln"],["Gliseril trinitrat 0.5 SK tab 0,5 mg","Maks 90 tab/bln"],["Gliseril trinitrat 2.5 SK tab 2,5 mg","Maks 90 tab/bln"],["Gliseril trinitrat 5 SK tab 5 mg","Maks 90 tab/bln"],["Haloperidol 0,5 SK tab 0,5 mg","Maks 90 tab/bulan."],["Haloperidol 1,5 SK tab 1,5 mg","Maks 90 tab/bulan."],["Haloperidol 2 SK drop 2 mg/ml","maks 2 btl/bulan"],["Haloperidol 2 SK tab 2 mg","Maks 90 tab/bln"],["Haloperidol 5 SK tab 5 mg","Maks 90 tab/bln"],["Haloperidol 50 SK inj 50 mg/mL","Untuk terapi rumatan pada pasien skizofrenia Maks 1 amp/2 minggu"],["hidroklorotiazid 25 SK tab 25 mg","Maks 30 tab/bulan"],["Hidroksi Klorokuin 200 SK tab 200 mg","a. Untuk kasus SLE b. Untuk kasus RA (Rheumatoid Arthritis). Maks 60 tab/bln"],["Ibuprofen 100 SK Susp 100 mg/5mL","Maks 1 btl/kasus"],["Ibuprofen 200 SK Susp 200 mg/5mL","Maks 1 btl/kasus"],["Ibuprofen 200 SK tab 200 mg","Maks 30 tab/bulan."],["Ibuprofen 400 SK tab 400 mg","Nyeri Akut 14 tab/kasus, Nyeri Kronis Maks 60 tab/bulan."],["Imidapril 10 SK tab 10 mg","Maks 30 tab/bln"],["Imidapril 5 SK tab 5 mg","Maks 30 tab/bln"],["Indakaterol 150 SK serb ih 150 mcg","Maks 30 kaps inhalasi/bulan."],["Indakaterol 300 SK serb ih 300 mcg","Maks 30 kaps inhalasi/bulan."],["Ipratropium Bromida 0,02 SK inh 0,02 mg/dosis","Untuk pasien PPOK dengan exacerbasi akut. Tidak untuk jangka panjang. Maks 1 tbg/bln"],["Irbesartan 150 SK tab 150 mg","Utk pasien yg tlh mendapat ACE inhibitor sebelumnya sekurang2nya 1 bln dan mengalami intoleransi thdp ACE inhibitor yg dibuktikan dgn melampirkan resep sebelumnya. Maks 30 tab/bulan."],["Irbesartan 300 SK tab 300 mg","Utk pasien yg telah mendpt ACE inhibitor sebelumnya sekurang-kurangnya 1 bulan dan mengalami intoleransi terhadap ACE inhibitor yg dibuktikan dgn melampirkan resep sebelumnya. Maks 30 tab/bulan"],["Issosorbid dinitrat 10 SK tab 10 mg","Maks 90 tab/bulan"],["Issosorbid dinitrat 5 SK tab sublingual 5 mg","Maks 90 tab/bulan."],["Kalsitriol 0.25 SK kap 0.25 mcg","Hanya untuk penyakit ginjal kronis grade 5 dan pasien hipoparatiroid pemeriksaan kadar kalsium ion 1,1 - 2,5 mmol.Maks 90 kaps/bulan"],["Kalsitriol 0.5 SK tab 0.5 mcg","Hny utk penyakit GGK grade 5 dan pasien hipoparatiroid pemeriksaan kadar kalsium ion 1,1 - 2,5 mmol. Maks 90 kaps/bulan"],["Kalsium Karbonat 500 SK tab 500 mg",""],["Kandesartan 16 SK tab 16 mg","Utk pasien yg tlh mendapat ACE inhibitor sebelumnya sekurang2nya 1 bln dan mengalami intoleransi thdp ACE inhibitor yg dibuktikan dgn melampirkan resep sebelumnya. Maks 30 tab/bulan."],["Kandesartan 8 SK tab 8 mg","Utk pasien yg tlh mendapat ACE inhibitor sebelumnya sekurang2nya 1 bln dan mengalami intoleransi thdp ACE inhibitor yg dibuktikan dgn melampirkan resep sebelumnya. Maks 30 tab/bulan."],["Kaptopril 12.5 SK tab scored 12,5 mg","Maks 90 tab/bln"],["Kaptopril 25 SK tab scored 25 mg","Maks 90 tab/bln"],["Kaptopril 50 SK tab 50 mg","Maks 90 tab/bln"],["Karbamazepin 100 SK sir 100 mg/5 mL","maks 4 btl/bulan."],["Karbamazepin 200 SK tab 200 mg","Maks 120 tab/bln"],["Karvedilol 6.25 SK tab 6.25 mg","Hanya untuk gagal jantung kronis dengan penurunan fungsi ventrikular sistolik yang sudah terkompensasi. Maks 60 tab/bulan"],["Klonidin 0.15 SK tab 0,15 mg","Maks 90 tab/bln"],["Klopidogrel 75 SK tab 75 mg","Sesuai Fornas. Saat akan dilakukan tindakan PTCA diberikan 4-8 tab. Maintenance: 1 tab/hari selama 1 tahun."],["Klorpromazin 100 SK tab sal 100 mg","Maks 90 tab/bulan"],["Klorpromazin 25 SK tab 25 mg","Maks 90 tab/bulan"],["Klozapine 100 SK tab 100 mg","a. Hanya untuk skizofrenia yang resisten/intoleran. b) Lakukan cek leukosit secara berkala (hati-hati agranulositosis). Maks 90 tab/bln"],["Kombinasi Budesonide 160 mcg Formoterol 4,5 mcg, sediaan 120 dosis Turbuhaler","Utk trp rumatan pd asma. Utk trp pelega pd asma persisten sdg-berat.Utk trp rumatan pd PPOK.Tdk utk bronkhospasme akut.Maks Asma persisten sdg:2tbg/bln. Asma berat:3-4 tbg/bln.PPOK:2tbg/bln"],["Kombinasi Ipratropium bromida 0,02 mg Fenoterol hidrobromida 0,05 mg 10 SK tbg 10 mL","Sesudah rujuk balik, dapat diberikan maksimal hingga 3 bulan di Faskes Tk. 1."],["Kombinasi: Budesonide 160 Formoterol 4,5 SK inh 60 dosis Turbuhaler","Utk trp rumatan pd asma. Utk trp pelega pd asma persisten sdg-berat.Utk trp rumatan pd PPOK.Tdk utk bronkhospasme akut.Maks Asma persisten sdg:2tbg/bln. Asma berat:3-4 tbg/bln.PPOK:2tbg/bln"],["Kombinasi: Budesonide 160 Formoterol 4.5 SK inh 120 dosis Rapihaler","Utk trp rumatan pd asma. Utk trp pelega pd asma persisten sdg-berat.Utk trp rumatan pd PPOK.Tdk utk bronkhospasme akut.Maks Asma persisten sdg:2tbg/bln. Asma berat:3-4 tbg/bln.PPOK:2tbg/bln"],["Kombinasi: Budesonide 80 Formoterol 4.5 SK inh 120 dosis Rapihaler","Utk terapi rumatan pada penderita asma. Utk trp pelega pd asma presisten rgn-berat. Tdk utk bronkhospasme. Rmaks Asma persisten ringan-sedang 3 tbg/bln. Asma persisten berat : 4 tbg/bln"],["Kombinasi: Budesonide 80 Formoterol 4.5 SK inh 60 dosis Turbuhaler","Utk terapi rumatan pada penderita asma. Utk trp pelega pd asma presisten rgn-berat. Tdk utk bronkhospasme. Rmaks Asma persisten ringan-sedang 3 tbg/bln. Asma persisten berat : 4 tbg/bln"],["Kombinasi: Salmeterol 25 mcg; Flutikason propionat 50 mcg 120 SK inh 120 dosis","Tidak diberikan pada kasus asma akut. Maks 1 tbg/bln"],["Kombinasi: Salmeterol 50 mcg + Flutikason Propionate 500 mcg 60 SK inh 60 dosis","Untuk PPOK. Maks 1 tbg/bln"],["Kombinasi: Salmeterol 50 mcg; Flutikason propionat 100 mcg 60 SK inh 60 dosis","Tidak diberikan pada kasus asma akut. Maks 1 tbg/bln"],["Kombinasi: Salmeterol 50 mcg; Flutikason propionat 250 mcg 60 SK inh 60 dosis","Tidak diberikan pada kasus asma akut. Maks 1 tbg/bln"],["Lisinopril 10 SK tab 10 mg","Maks 30 tab/bulan."],["Lisinopril 5 SK tab 5 mg","Maks 30 tab/bulan."],["Metformin 500 SK tab 500 mg","Maks 120 tab/bulan. Dosis efektif 1.500-2.500 mg/hari"],["Metformin 850 SK tab 850 mg","Maks 60 tab/bln"],["Metildopa 250 SK tab 250 mg","Selektif untuk wanita hamil. Maks 90 tab/bulan selama hamil."],["Metilprednisolon 16 SK tab 16 mg",""],["Metilprednisolon 4 SK tab 4 mg","Jika sebagai Anti Asma maka maks 10 tab/kasus."],["Metilprednisolon 8 SK tab 8 mg",""],["N-asetil sistein 200 SK kaps 200 mg","Maks 10 kaps/kasus"],["Natrium diklofenak 25 SK tab 25 mg","Maks 30 tab/bulan"],["Natrium diklofenak 50 SK tab 50 mg","Maks 30 tab/bulan"],["Nifedipin 10 SK tab 10 mg","Maks 90 tab/bln"],["Nifedipin 20 SK tab oros 20 mg","Maks 30 tab/bulan."],["Nifedipin 30 SK tab oros 30 mg","Maks. 30 tab/bulan"],["Okskarbazepin 300 SK tab 300 mg","Null"],["Okskarbazepin 60 SK susp 60 mg/mL",""],["Okskarbazepin 600 SK tab 600 mg","Null"],["Olanzapin 10 SK tab 10 mg","Hny dpt diresepkan olhDokter Sp.KJ. a) utk skizofrenia. b) Adjunctive treatment pada kasus bipolar yg tdk memberikan respons dgn pemberian litium atau valproat. Maks 60 tab/bulan"],["Olanzapin 5 SK tab 5 mg","Hny dpt diresepkan olhDokter Sp.KJ. a) utk skizofrenia. b) Adjunctive treatment pada kasus bipolar yg tdk memberikan respons dgn pemberian litium atau valproat. Maks 60 tab/bulan"],["Olodaterol 2,5 SK inh 60 dosis","Tidak untuk mengatasi eksaserbasi akut.. Maks 1 tabung/bln"],["Olodaterol 2,5 SK inh 60 dosis, refill","Tidak untuk mengatasi eksaserbasi akut.. Maks 1 tabung/bln"],["Paliperidon Palimitat 100 SK inj 100mg/ml","Hanya diresepkan oleh SpKj"],["Paliperidon Palimitat 150 SK inj 150mg/1,5ml","Hanya diresepkan oleh SpKj"],["Paliperidon Palimitat 75 SK inj 75mg/0,75ml","Hanya diresepkan oleh SpKj"],["Perindoprilarginin 5 SK tab 5 mg","Maks 60 tab/bln"],["Pioglitazone 15 SK tab 15 mg","Tidak diberikan pada pasien dengan gagal jantung dan/atau riwayat keluarga bladder cancer. Maks 30 tab/bulan."],["Pioglitazone 30 SK tab 30 mg","Tidak diberikan pada pasien dengan gagal jantung dan/atau riwayat keluarga bladder cancer. Maks 30 tab/bulan."],["Prednison 5 SK tab 5 mg",""],["Propranolol 10 SK tab 10 mg","a) Untuk kasus dengan gangguan tiroid b) untuk tremor esensial, tremor distonia, dan tremor holmes. Maks 90 tab/bulan"],["Quetiapin 150 SK tab SR 150 mg","Untuk a) schizophrenia; b)Untuk pasien bipolar yang tidak memberikan respon terhadap pemberian lithium atau valproat. C) Hanya dpt diresepkan oleh Dokter Sp.KJ Maks 60 tab/bulan"],["Quetiapine 200 SK tab SR 200 mg","Untuk a) schizophrenia; b)Untuk pasien bipolar yang tidak memberikan respon terhadap pemberian lithium atau valproat. C) Hanya dpt diresepkan oleh Dokter Sp.KJ Maks 60 tab/bulan"],["Quetiapine 300 SK tab SR 300 mg","Untuk a) schizophrenia; b)Untuk pasien bipolar yang tidak memberikan respon terhadap pemberian lithium atau valproat. C) Hanya dpt diresepkan oleh Dokter Sp.KJ Maks 60 tab/bulan"],["Quetiapine 400 SK tab SR 400 mg","Untuk a) schizophrenia; b)Untuk pasien bipolar yang tidak memberikan respon terhadap pemberian lithium atau valproat. C) Hanya dpt diresepkan oleh Dokter Sp.KJ Maks 60 tab/bulan"],["Ramipril 10 SK tab 10 mg","Maks 30 tab/bulan"],["Ramipril 2.5 SK tab 2,5 mg","Maks 30 tab/bln"],["Ramipril 5 SK tab 5 mg","Maks 30 tab/bulan."],["Risperidon 1 SK oral solution 1mg/ml","a) Monoterapi skizofrenia. b) Adjunctive treatment pada pasien bipolar yang tidak memberikan respons dengan pemberian litium atau valproat. Maks 5btl/bln"],["Risperidon 1 SK tab 1 mg","a) Utk skizofrenia. b) Adjunctive treatment pada pasien bipolar yang tidak memberikan respons dengan pemberian litium atau valproat. Hanya dapat diresepkan oleh Dokter Spesialis Kesehatan Jiwa. Mak 60 tab/bulan."],["Risperidon 2 SK tab 2 mg","a) Utk skizofrenia. b) Adjunctive treatment pada pasien bipolar yang tidak memberikan respons dengan pemberian litium atau valproat. Hanya dapat diresepkan oleh Dokter Spesialis Kesehatan Jiwa. Mak 90 tab/bulan."],["Risperidon 3 SK tab 3 mg","a) Utk skizofrenia. b) Adjunctive treatment pada pasien bipolar yang tidak memberikan respons dengan pemberian litium atau valproat. Hanya dapat diresepkan oleh Dokter Spesialis Kesehatan Jiwa. Mak 60 tab/bulan."],["Rosuvastatin 10 SK tab 10 mg","Sesuai Fornas"],["Salbutamol 100 SK inh 100 dosis","Hanya untuk serangan asma akut dan / atau bronkospasme yang menyertai PPOK atau SOPT. Asma persisten ringan-sedang, SOPT: 2 tbg/tahun. Asma persisten berat, PPOK: 2 tbg/bulan."],["Salbutamol 2 SK tab 2 mg",""],["Salbutamol 200 SK ih 200 Kaps + Rotahaler","Hanya untuk serangan asma akut dan / atau bronkospasme yang menyertai PPOK atau SOPT .Asma persisten ringan-sedang, SOPT: 1 tbg/bulan. Asma persisten berat, PPOK: 2 tbg/bulan."],["Salbutamol 2mg/5ml SK sirup 2 mg/5ml",""],["Sertralin 50 SK tab 50 mg","Maks 30 tab/bln"],["Silostazol SR 100 SK Kaps 100 mg","Secondary prevention pada pasien stroke dengan Cerebral Small Vessel Disease (CSVD). Maks 60 tab/bln. Peresepan oleh sesuai fornas"],["Simvastatin 10 SK tab scored 10 mg","Sesuai Fornas. Stlh 6 bulan dilakukan evaluasi ketaatan pasien thdp kontrol diet dan hasil LDL dilampirkan setiap 6 bulan. Maksimal 30 tab/bulan."],["Simvastatin 20 SK tab scored 20 mg","Sesuai Fornas. Stlh 6 bulan dilakukan evaluasi ketaatan pasien thdp kontrol diet dan hasil LDL dilampirkan setiap 6 bulan. Maksimal 30 tab/bulan."],["Simvastatin 40 SK tab scored 40 mg","Sesuai Fornas. Stlh 6 bulan dilakukan evaluasi ketaatan pasien thdp kontrol diet dan hasil LDL dilampirkan setiap 6 bulan. Maksimal 30 tab/bulan."],["sitagliptin 100 SK tab sal selaput 100 mg","a) Bukan lini pertama dan obat tunggal b) terapi tambahan pada metformin dan/atau sulfonilurea dengan dosis optimal"],["Spironolakton 100 SK tab 100 mg","Maks 30 tab/bulan."],["Spironolakton 25 SK tab 25 mg","Maks 30 tab/bulan"],["Telmisartan 40 SK tab 40 mg","Digunakan untuk hipertensi dengan nilai eGFR \u003c 30 mL/menit/1,73 m2. Maks 30 tab/bln"],["Telmisartan 80 SK tab 80 mg","Digunakan untuk hipertensi dengan nilai eGFR \u003c 30 mL/menit/1,73 m2. Maks 30 tab/bln"],["Teofilin 150 SK tab 150 mg",""],["Teofilin 300 SK tab SR 300 mg",""],["Terbutalin 0,5 SK inh turbu 0,50 mg/dosis","Hanya untuk serangan asma akut dan/atau PPOK. Maks 1 tbg/2bln"],["Terbutalin 2.5 SK tab 2,5 mg",""],["tiotropium 2,5 SK cairan ih 2,5 mcg/semprot","Hanya digunakan untuk PPOK, termasuk bronkitis kronik dan emfisema Maks 1 cartridge/bulan. 1 alat respimat/6 bulan."],["tiotropium 2,5 SK cairan ih2,5mcg/smprt,refill","Hanya digunakan untuk PPOK, termasuk bronkitis kronik dan emfisema Maks 1 cartridge/bulan."],["Trifluoperazin 5 SK tab 5 mg","Maks 90 tab/bln"],["Triheksifenidil 2 SK tab 2 mg","Dapat digunakan pada gangguan ekstrapiramidal karena obat. Maks 90 tab/bln. Sesuai Fornas"],["Valproat 100 SK sir 250 mg/5 ml, btl 100 ml","Dapat digunakan untuk epilepsi umum (general epilepsy). Maks 5 btl/bln"],["Valproat 250 SK tab lepas lambat 250 mg","Dapat digunakan untuk epilepsi umum (general epilepsy). Maks 120 tab/bulan. Untuk gangguan bipolar 60 tab/bln"],["Valproat 250 SK tab salut 250 mg","Dapat digunakan untuk epilepsi umum (general epilepsy) maks 90 tab/bulan. Untuk gangguan bipolar 60 tab/bln"],["valproat 500 SK tab lepas lambat 500 mg","Maks 120 tab/bulan"],["Valsartan 160 SK tab 160 mg","Utk px yg tlh dpt ACE inhibitor sebelumnya sekurangnya 1 bln dan mengalami intoleransi terhadap ACE inhibitor yang dibuktikan dengan melampirkan resep sebelumnya. Maks 30tab/bln"],["Valsartan 80 SK tab 80 mg","Untuk pasien yg tlh dpt ACE inhibitor sebelumnya sekurang2nya 1 bln dan mengalami intoleransi terhadap ACE inhibitor yang dibuktikan dengan melampirkan resep sebelumnya. Maks 30 tab/bln"],["Verapamil 240 SK tab 240 mg","Maks. 30 tab/bln"],["Verapamil 80 SK tab 80 mg","Untuk aritmia supraventrikular. Maks 90 Tab/Bulan"],["Vildagliptin 50 SK tab 50 mg","a) Tidak digunakan sebagai lini pertama/terapi inisial b) Sbg terapi tambahan pd metformin dgn dosis optimal toleransi c) Tdk sbg obat tunggal. Maks 60tab/bln"],["Vitamin B1 (Thiamin HCl) 50 SK tab 50 mg",""],["Vitamin B12 (Sianokobalamin) 50 SK tab 50 mcg",""],["Vitamin B6 (Piridoksin HCl) 10 SK tab 10 mg",""],["Vitamin B6 (Piridoksin HCl) 25 SK tab 25 mg","Maks 30 tab/bln"],["Warfarin 1 SK tab 1 mg","Untuk pencegahan dan/atau terapi thromboembolism . Sesuai Fornas"],["Warfarin 2 SK tab 2 mg","Untuk pencegahan dan/atau terapinthromboembolism . Sesuai Fornas"]];
+const byName=new Map(DRUGS.map(d=>[d[0].toLocaleLowerCase(),d]));
+const $=id=>document.getElementById(id);
+const matches=q=>q.trim().length<3?[]:DRUGS.filter(d=>d[0].toLocaleLowerCase().includes(q.trim().toLocaleLowerCase()));
+const units=['tablet','kapsul','iu','ml','cc','injeksi','semprot'];
+let records=[], editing=-1, mobileCount=1;
+const LIVE_ENDPOINT='https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+const STORAGE_KEY='prb_jan_2027_records_v1';
+const SUBMITTER_KEY='prb_jan_2027_submitter_v1';
+const isAdminView=new URLSearchParams(location.search).get('admin')==='1';
+function newRecordId(){return (crypto&&crypto.randomUUID)?crypto.randomUUID():'rec_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)}
+function saveLocal(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(records))}catch(_){}}
+function loadLocal(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;
+  const data=JSON.parse(raw);
+  if(Array.isArray(data)&&data.every(validRecord)){records=data;render()}
+ }catch(_){}
+}
+async function syncRecordLive(record,submitter){
+ if(!LIVE_ENDPOINT||LIVE_ENDPOINT.includes('YOUR_DEPLOYMENT_ID'))return {ok:false,skipped:true};
+ const res=await fetch(LIVE_ENDPOINT,{
+  method:'POST',
+  headers:{'Content-Type':'text/plain;charset=utf-8'},
+  body:JSON.stringify({submitter,record})
+ });
+ if(!res.ok)throw new Error('HTTP '+res.status);
+ return res.json();
+}
+function refreshMobileRows(){
+ [...$('rows').children].forEach((tr,i)=>tr.classList.toggle('mobileUnused',i>=mobileCount));
+ $('medicineCount').textContent=mobileCount+' dari 10 obat';
+ $('addMedicine').disabled=mobileCount>=10;
+}
+function unitFor(u){return ({tablet:'tablet',kapsul:'kapsul',iu:'pen',ml:'botol',cc:'botol',injeksi:'fls',semprot:''})[u]||''}
+function quantityUnit(s){
+ const u=String(s||'').trim().toLowerCase();
+ return ({tab:'tablet',tablet:'tablet',kaps:'kapsul',kapsul:'kapsul',btl:'botol',botol:'botol',amp:'ampul',ampul:'ampul',fls:'fls',tbg:'tabung',tabung:'tabung',can:'can',cartridge:'cartridge',pen:'pen'})[u]||u;
+}
+function restrictionLimit(name){
+ const drug=byName.get(String(name||'').trim().toLocaleLowerCase());
+ const text=drug?drug[1]:'';
+ const re=/maks(?:imal)?\.?\s*(\d+(?:[.,]\d+)?)\s*(tab(?:let)?|kaps(?:ul)?|btl|botol|amp(?:ul)?|fls|tbg|tabung|can|cartridge|pen)(?:\s+inhalasi)?\s*(?:\/\s*|per\s*)(?:bulan|bln|bul)\b/gi;
+ const hits=[...text.matchAll(re)];
+ if(!hits.length)return {cap:null,review:/maks/i.test(text)};
+ const values=hits.map(m=>({amount:Number(m[1].replace(',','.')),unit:quantityUnit(m[2])}));
+ const qualified=hits.some(m=>/^\s*(?:selama|jika|bila|apabila|untuk|pada)\b/i.test(text.slice(m.index+m[0].length)));
+ const unique=new Set(values.map(v=>v.amount+'|'+v.unit));
+ if(qualified||unique.size!==1||!values[0].amount)return {cap:null,review:true};
+ return {cap:values[0],review:true};
+}
+function restrictionQuantityUnit(name){
+ const text=byName.get(String(name||'').trim().toLocaleLowerCase())?.[1]||'';
+ const re=/maks(?:imal)?\.?\s*\d+(?:[.,]\d+)?\s*(tab(?:let)?|kaps(?:ul)?|btl|botol|amp(?:ul)?|fls|tbg|tabung|can|cartridge|pen)\b/gi;
+ const found=[...text.matchAll(re)].map(m=>quantityUnit(m[1]));
+ const unique=[...new Set(found)];
+ return unique.length===1?unique[0]:'';
+}
+function updateRow(tr){
+ const u=tr.querySelector('.unit').value, f=Number(tr.querySelector('.freq').value), d=Number(tr.querySelector('.dose').value);
+ const name=tr.querySelector('.name').value.trim(), drug=byName.get(name.toLocaleLowerCase());
+ const limit=restrictionLimit(name), cap=limit.cap, qty=tr.querySelector('.qty'), out=tr.querySelector('.outunit');
+ if(tr.dataset.drug!==name.toLocaleLowerCase()){delete out.dataset.manual;delete qty.dataset.clipped;tr.dataset.drug=name.toLocaleLowerCase()}
+ if(tr.dataset.unit!==u){delete out.dataset.manual;tr.dataset.unit=u}
+ const writtenUnit=restrictionQuantityUnit(name);
+ if(!out.dataset.manual)out.value=writtenUnit||(drug&&drug[1]&&drug[1]!=='Null'?'':unitFor(u));
+ const same=cap&&quantityUnit(out.value)===cap.unit;
+ if(!qty.dataset.manual){
+  const calculated=(u==='tablet'||u==='kapsul')&&f>0&&d>0?f*d*30:0;
+  const clipped=!!(same&&calculated>cap.amount);
+  qty.value=calculated?(clipped?cap.amount:calculated):'';
+  qty.dataset.clipped=clipped?'1':'';
+ }
+ const note=tr.querySelector('.limitNote');
+ let message=cap?'Maks. '+cap.amount+' '+cap.unit+' / bulan.':limit.review?'Batas perlu diperiksa pada restriksi.':'';
+ if(u&&!writtenUnit&&!out.value)message+=' Periksa satuan jumlah pada restriksi dan isi manual.';
+ if(cap&&!same)message+=' Samakan satuan jumlah dengan batas.';
+ const exceeded=!!(same&&Number(qty.value)>cap.amount), clipped=qty.dataset.clipped==='1';
+ if(clipped)message+=' Jumlah dibatasi. Periksa kembali signa.';
+ if(exceeded)message+=' Jumlah melebihi batas.';
+ if(exceeded||clipped)message='⚠ PERHATIAN! '+message;
+ note.classList.toggle('limitAlert',exceeded||clipped);
+ qty.classList.toggle('limitAlert',exceeded||clipped);
+ note.textContent=message;note.classList.toggle('warn',!!(limit.review&&!cap||cap&&!same||qty.dataset.clipped==='1'||same&&Number(qty.value)>cap.amount));
+ qty.max=same?String(cap.amount):'';
+ tr.querySelector('.restriction').textContent=drug&&drug[1]!=='Null'?drug[1]:'';
+}
+function addRow(){
+ const tr=document.createElement('tr');
+ tr.innerHTML='<td class="drug"><input class="name" placeholder="Ketik nama obat" autocomplete="off" role="combobox" aria-expanded="false"><div class="choices" hidden></div></td><td><input class="freq" type="number" min="1" step="1"></td><td style="text-align:center">×</td><td><input class="dose" type="number" min="0.01" step="any"></td><td><select class="unit"><option value="">Pilih</option>'+units.map(u=>'<option>'+u+'</option>').join('')+'</select></td><td><input class="qty" type="number" min="0.01" step="any"><div class="limitNote" aria-live="polite"></div></td><td><input class="outunit" placeholder="Satuan" list="quantityUnits"></td><td class="restriction"></td>';
+ const index=$('rows').children.length;
+ tr.dataset.title='Obat '+(index+1);
+ const labels=['Nama obat','Kali per hari','×','Dosis per kali','Satuan','Jumlah','Satuan jumlah','Restriksi'];
+ [...tr.children].forEach((td,i)=>td.dataset.label=labels[i]);
+ tr.classList.toggle('mobileUnused',index>=mobileCount);
+ $('rows').append(tr);
+ const name=tr.querySelector('.name'), list=tr.querySelector('.choices');let results=[],active=-1;
+ function close(){list.hidden=true;name.parentNode.append(list);name.setAttribute('aria-expanded','false');active=-1}
+ function choose(i){if(!results[i])return;name.value=results[i][0];close();updateRow(tr)}
+ function place(){
+  if(window.matchMedia('(max-width:0px)').matches)return;
+  const r=name.getBoundingClientRect();
+  list.style.left=r.left+'px';list.style.top=r.bottom+2+'px';list.style.width=r.width+'px';
+  list.style.maxHeight=Math.max(55,Math.min(235,window.innerHeight-r.bottom-8))+'px';
+ }
+ window.addEventListener('scroll',()=>{if(!list.hidden)place()},true);
+ window.addEventListener('resize',()=>{if(!list.hidden)place()});
+ function draw(){
+  results=matches(name.value);active=-1;list.replaceChildren();
+  results.forEach((d,i)=>{const el=document.createElement('div');el.className='option';el.textContent=d[0];el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault()});el.addEventListener('click',()=>choose(i));list.append(el)});
+  if(results.length){if(window.matchMedia('(max-width:0px)').matches)name.parentNode.append(list);else document.body.append(list);place()}
+  list.hidden=!results.length;name.setAttribute('aria-expanded',String(!!results.length));
+  updateRow(tr);
+ }
+ name.addEventListener('input',draw);name.addEventListener('focus',()=>{name.scrollIntoView({block:'center',inline:'nearest'});draw()});
+ name.addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement===name)return;close();const d=byName.get(name.value.trim().toLocaleLowerCase());name.value=d?d[0]:name.value.trim().toLocaleUpperCase();updateRow(tr)},180)});
+ name.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){close();return}
+  if(!list.hidden&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+results.length)%results.length;[...list.children].forEach((el,i)=>el.classList.toggle('active',i===active));list.children[active].scrollIntoView({block:'nearest'})}
+  if(e.key==='Enter'&&active>=0&&!list.hidden){e.preventDefault();choose(active)}
+ });
+ tr.querySelectorAll('.freq,.dose,.unit').forEach(el=>el.addEventListener('input',()=>updateRow(tr)));
+ tr.querySelector('.qty').addEventListener('input',e=>{e.target.dataset.manual='1';delete e.target.dataset.clipped;updateRow(tr)});
+ tr.querySelector('.qty').addEventListener('change',e=>{
+  const cap=restrictionLimit(name.value).cap, out=tr.querySelector('.outunit').value;
+  if(cap&&quantityUnit(out)===cap.unit&&Number(e.target.value)>cap.amount){e.target.value=cap.amount;e.target.dataset.clipped='1'}
+  updateRow(tr);
+ });
+ tr.querySelector('.outunit').addEventListener('input',e=>{e.target.dataset.manual='1';updateRow(tr)});
+ return tr;
+}
+for(let i=0;i<10;i++)addRow();
+refreshMobileRows();
+$('addMedicine').onclick=()=>{if(mobileCount>=10)return;mobileCount++;refreshMobileRows();$('rows').children[mobileCount-1].querySelector('.name').focus()};
+$('rows').addEventListener('input',e=>{const tr=e.target.closest('tr');if(!tr)return;const i=[...$('rows').children].indexOf(tr);if(i>=mobileCount){mobileCount=i+1;refreshMobileRows()}});
+function clearForm(){
+ $('status').classList.remove('limitAlert');
+ ['patient','card','diagnosis'].forEach(id=>$(id).value='');
+ mobileCount=1;$('rows').replaceChildren();for(let i=0;i<10;i++)addRow();refreshMobileRows();
+ editing=-1;$('cancel').hidden=true;$('save').textContent='Simpan resep';
+}
+function readForm(){
+ const meds=[];
+ for(const tr of $('rows').children){
+  const val=c=>tr.querySelector('.'+c).value.trim();
+  if(!val('name')&&!val('freq')&&!val('dose')&&!val('unit')&&!val('qty'))continue;
+  const canonical=byName.get(val('name').toLocaleLowerCase());
+  meds.push({name:canonical?canonical[0]:val('name').toLocaleUpperCase(),freq:val('freq'),dose:val('dose'),unit:val('unit'),qty:val('qty'),outunit:val('outunit'),restriction:canonical&&canonical[1]!=='Null'?canonical[1]:''});
+ }
+ return {patient:$('patient').value.trim(),card:$('card').value.trim(),diagnosis:$('diagnosis').value.trim(),meds};
+}
+function validateLimits(list){
+ const totals=new Map();
+ for(const r of list)for(const m of r.meds){
+  const cap=restrictionLimit(m.name).cap;
+  if(!cap)continue;
+  if(quantityUnit(m.outunit)!==cap.unit)return 'Satuan jumlah '+m.name+' harus '+cap.unit+' sesuai batas tertulis.';
+  const key=r.card.trim()+'\u0000'+m.name.trim().toLocaleLowerCase();
+  const total=(totals.get(key)||0)+Number(m.qty);
+  if(!Number.isFinite(total)||total>cap.amount)return 'Jumlah '+m.name+' untuk nomor kartu ini melebihi '+cap.amount+' '+cap.unit+' per bulan.';
+  totals.set(key,total);
+ }
+ return '';
+}
+function render(){
+ const body=$('recap').querySelector('tbody');body.replaceChildren();
+ const totals=new Map(), key=(r,m)=>r.card.trim()+'\u0000'+m.name.trim().toLocaleLowerCase();
+ records.forEach(r=>r.meds.forEach(m=>{
+  const cap=restrictionLimit(m.name).cap;
+  if(cap&&quantityUnit(m.outunit)===cap.unit)totals.set(key(r,m),(totals.get(key(r,m))||0)+Number(m.qty));
+ }));
+ records.forEach((r,i)=>r.meds.forEach((m,j)=>{
+  const tr=document.createElement('tr');
+  const cap=restrictionLimit(m.name).cap, exceeded=cap&&(totals.get(key(r,m))||0)>cap.amount;
+  [j===0?i+1:'',r.patient,r.card,r.diagnosis,m.name,m.freq+' × '+m.dose+' '+m.unit,m.qty,m.outunit].forEach((v,col)=>{
+   const td=document.createElement('td');td.textContent=v;td.dataset.label=['No.','Nama pasien','No. kartu','Diagnosa','Obat PRB','Signa','Jumlah','Satuan'][col];
+   if(col===6&&exceeded){td.classList.add('limitAlert');td.textContent=v+' ⚠ MELEBIHI BATAS'}
+   tr.append(td);
+  });
+  const td=document.createElement('td');td.dataset.label='Aksi';if(j===0){const b=document.createElement('button');b.className='secondary';b.textContent='Edit';b.onclick=()=>edit(i);td.append(b)}tr.append(td);body.append(tr);
+ }));
+}
+function edit(i){
+ if(editing!==-1&&!confirm('Buang perubahan yang belum disimpan?'))return;
+ clearForm();const r=records[i];editing=i;mobileCount=r.meds.length;refreshMobileRows();
+ $('patient').value=r.patient;$('card').value=r.card;$('diagnosis').value=r.diagnosis;
+ r.meds.forEach((m,j)=>{const tr=$('rows').children[j];for(const k of ['name','freq','dose','unit','qty','outunit'])tr.querySelector('.'+k).value=k==='unit'&&m[k]==='puff'?'semprot':m[k];tr.querySelector('.qty').dataset.manual='1';updateRow(tr);tr.querySelector('.outunit').value=m.outunit});
+ $('cancel').hidden=false;$('save').textContent='Simpan perubahan';$('status').textContent='Mode edit';$('patient').focus();
+}
+$('rows').addEventListener('input',()=>{if($('status').classList.contains('limitAlert')){$('status').classList.remove('limitAlert');$('status').textContent=''}});
+$('save').onclick=async()=>{
+ const r=readForm();
+ const submitter=($('submitter')?.value||'').trim();
+ if(!submitter||!r.patient||!r.card||!r.meds.length||r.meds.some(m=>!m.name||!m.unit||!m.outunit||![m.freq,m.dose,m.qty].every(v=>Number.isFinite(Number(v))&&Number(v)>0))){$('status').textContent='Lengkapi nama petugas, pasien, nomor kartu dan data tiap obat.';return}
+ const existingId=editing>=0?(records[editing].id||newRecordId()):newRecordId();
+ const recordToSave={...r,id:existingId,submitter};
+ const proposed=records.slice();if(editing<0)proposed.push(recordToSave);else proposed[editing]=recordToSave;
+ const error=validateLimits(proposed);if(error){$('status').textContent=error;$('status').classList.toggle('limitAlert',error.includes('melebihi'));return}
+ $('status').classList.remove('limitAlert');
+ if(editing<0)records.push(recordToSave);else records[editing]=recordToSave;
+ saveLocal();clearForm();render();
+ try{
+  const out=await syncRecordLive(recordToSave,submitter);
+  $('status').textContent=out.skipped?'Tersimpan lokal (atur LIVE_ENDPOINT untuk kirim langsung).':'Data tersimpan lokal & terkirim ke Google Sheet.';
+ }catch(err){
+  $('status').textContent='Tersimpan lokal, tapi gagal kirim live. Pakai Simpan cadangan bila perlu.';
+ }
+};
+$('cancel').onclick=()=>{clearForm();$('status').textContent='Edit dibatalkan.'};
+</script>
+<script>
+const XLSX_PARTS={"xl/workbook.xml":"\u003c?xml version=\"1.0\" encoding=\"utf-8\"?>\u003cx:workbook xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">\u003cx:sheets>\u003cx:sheet name=\"REKAP PRB\" sheetId=\"1\" r:id=\"Rcfd87f66f2f54557\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" />\u003c/x:sheets>\u003c/x:workbook>","xl/styles.xml":"\u003c?xml version=\"1.0\" encoding=\"utf-8\"?>\u003cx:styleSheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">\u003cx:numFmts count=\"1\">\u003cx:numFmt numFmtId=\"200\" formatCode=\"@\" />\u003c/x:numFmts>\u003cx:fonts count=\"3\">\u003cx:font>\u003cx:sz val=\"11\" />\u003cx:name val=\"Calibri\" />\u003c/x:font>\u003cx:font>\u003cx:b />\u003cx:sz val=\"16\" />\u003cx:color rgb=\"FF193B52\" />\u003cx:name val=\"Calibri\" />\u003c/x:font>\u003cx:font>\u003cx:b />\u003cx:sz val=\"11\" />\u003cx:color rgb=\"FFFFFFFF\" />\u003cx:name val=\"Calibri\" />\u003c/x:font>\u003c/x:fonts>\u003cx:fills count=\"3\">\u003cx:fill>\u003cx:patternFill patternType=\"none\" />\u003c/x:fill>\u003cx:fill>\u003cx:patternFill patternType=\"gray125\" />\u003c/x:fill>\u003cx:fill>\u003cx:patternFill patternType=\"solid\">\u003cx:fgColor rgb=\"FF315E70\" />\u003c/x:patternFill>\u003c/x:fill>\u003c/x:fills>\u003cx:borders count=\"1\">\u003cx:border>\u003cx:left />\u003cx:right />\u003cx:top />\u003cx:bottom />\u003cx:diagonal />\u003c/x:border>\u003c/x:borders>\u003cx:cellStyleXfs count=\"1\">\u003cx:xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" />\u003c/x:cellStyleXfs>\u003cx:cellXfs count=\"12\">\u003cx:xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" />\u003cx:xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" />\u003cx:xf numFmtId=\"0\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" />\u003cx:xf numFmtId=\"0\" fontId=\"0\" fillId=\"2\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" />\u003cx:xf numFmtId=\"0\" fontId=\"2\" fillId=\"2\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" />\u003cx:xf numFmtId=\"0\" fontId=\"2\" fillId=\"2\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\">\u003cx:alignment wrapText=\"1\" />\u003c/x:xf>\u003cx:xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\">\u003cx:alignment wrapText=\"1\" />\u003c/x:xf>\u003cx:xf numFmtId=\"200\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\">\u003cx:alignment wrapText=\"1\" />\u003c/x:xf>\u003cx:xf numFmtId=\"0\" fontId=\"2\" fillId=\"2\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\">\u003cx:alignment horizontal=\"left\" wrapText=\"1\" />\u003c/x:xf>\u003cx:xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\">\u003cx:alignment horizontal=\"left\" wrapText=\"1\" />\u003c/x:xf>\u003cx:xf numFmtId=\"0\" fontId=\"2\" fillId=\"2\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\">\u003cx:alignment horizontal=\"center\" wrapText=\"1\" />\u003c/x:xf>\u003cx:xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\">\u003cx:alignment horizontal=\"center\" wrapText=\"1\" />\u003c/x:xf>\u003c/x:cellXfs>\u003cx:cellStyles count=\"1\">\u003cx:cellStyle name=\"Normal\" xfId=\"0\" />\u003c/x:cellStyles>\u003c/x:styleSheet>","xl/theme/theme1.xml":"\u003c?xml version=\"1.0\" encoding=\"utf-8\"?>\u003ca:theme name=\"ChatGPT\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\">\u003ca:themeElements>\u003ca:clrScheme name=\"ChatGPT\">\u003ca:dk1>\u003ca:sysClr val=\"windowText\" lastClr=\"000000\" />\u003c/a:dk1>\u003ca:lt1>\u003ca:sysClr val=\"window\" lastClr=\"FFFFFF\" />\u003c/a:lt1>\u003ca:dk2>\u003ca:srgbClr val=\"0E2841\" />\u003c/a:dk2>\u003ca:lt2>\u003ca:srgbClr val=\"E8E8E8\" />\u003c/a:lt2>\u003ca:accent1>\u003ca:srgbClr val=\"156082\" />\u003c/a:accent1>\u003ca:accent2>\u003ca:srgbClr val=\"E97132\" />\u003c/a:accent2>\u003ca:accent3>\u003ca:srgbClr val=\"196B24\" />\u003c/a:accent3>\u003ca:accent4>\u003ca:srgbClr val=\"0F9ED5\" />\u003c/a:accent4>\u003ca:accent5>\u003ca:srgbClr val=\"A02B93\" />\u003c/a:accent5>\u003ca:accent6>\u003ca:srgbClr val=\"4EA72E\" />\u003c/a:accent6>\u003ca:hlink>\u003ca:srgbClr val=\"467886\" />\u003c/a:hlink>\u003ca:folHlink>\u003ca:srgbClr val=\"96607D\" />\u003c/a:folHlink>\u003c/a:clrScheme>\u003ca:fontScheme name=\"Office\">\u003ca:majorFont>\u003ca:latin typeface=\"Calibri\" />\u003ca:ea typeface=\"Calibri Light\" />\u003ca:cs typeface=\"Calibri Light\" />\u003c/a:majorFont>\u003ca:minorFont>\u003ca:latin typeface=\"Calibri\" />\u003ca:ea typeface=\"Calibri\" />\u003ca:cs typeface=\"Calibri\" />\u003c/a:minorFont>\u003c/a:fontScheme>\u003ca:fmtScheme name=\"ChatGPT\">\u003ca:fillStyleLst>\u003ca:solidFill>\u003ca:schemeClr val=\"phClr\" />\u003c/a:solidFill>\u003ca:gradFill>\u003ca:gsLst>\u003ca:gs pos=\"0\">\u003ca:schemeClr val=\"phClr\">\u003ca:tint val=\"67000\" />\u003ca:lumMod val=\"110000\" />\u003ca:satMod val=\"105000\" />\u003c/a:schemeClr>\u003c/a:gs>\u003ca:gs pos=\"50000\">\u003ca:schemeClr val=\"phClr\">\u003ca:tint val=\"73000\" />\u003ca:lumMod val=\"105000\" />\u003ca:satMod val=\"103000\" />\u003c/a:schemeClr>\u003c/a:gs>\u003ca:gs pos=\"100000\">\u003ca:schemeClr val=\"phClr\">\u003ca:tint val=\"81000\" />\u003ca:lumMod val=\"105000\" />\u003ca:satMod val=\"109000\" />\u003c/a:schemeClr>\u003c/a:gs>\u003c/a:gsLst>\u003ca:lin ang=\"5400000\" scaled=\"0\" />\u003c/a:gradFill>\u003ca:gradFill>\u003ca:gsLst>\u003ca:gs pos=\"0\">\u003ca:schemeClr val=\"phClr\">\u003ca:tint val=\"94000\" />\u003ca:lumMod val=\"102000\" />\u003ca:satMod val=\"103000\" />\u003c/a:schemeClr>\u003c/a:gs>\u003ca:gs pos=\"50000\">\u003ca:schemeClr val=\"phClr\">\u003ca:shade val=\"100000\" />\u003ca:lumMod val=\"100000\" />\u003ca:satMod val=\"110000\" />\u003c/a:schemeClr>\u003c/a:gs>\u003ca:gs pos=\"100000\">\u003ca:schemeClr val=\"phClr\">\u003ca:shade val=\"78000\" />\u003ca:lumMod val=\"99000\" />\u003ca:satMod val=\"120000\" />\u003c/a:schemeClr>\u003c/a:gs>\u003c/a:gsLst>\u003ca:lin ang=\"5400000\" scaled=\"0\" />\u003c/a:gradFill>\u003c/a:fillStyleLst>\u003ca:lnStyleLst>\u003ca:ln w=\"12700\">\u003ca:solidFill>\u003ca:schemeClr val=\"phClr\" />\u003c/a:solidFill>\u003ca:prstDash val=\"solid\" />\u003c/a:ln>\u003ca:ln w=\"19050\">\u003ca:solidFill>\u003ca:schemeClr val=\"phClr\" />\u003c/a:solidFill>\u003ca:prstDash val=\"solid\" />\u003c/a:ln>\u003ca:ln w=\"25400\">\u003ca:solidFill>\u003ca:schemeClr val=\"phClr\" />\u003c/a:solidFill>\u003ca:prstDash val=\"solid\" />\u003c/a:ln>\u003c/a:lnStyleLst>\u003ca:effectStyleLst>\u003ca:effectStyle>\u003ca:effectLst />\u003c/a:effectStyle>\u003ca:effectStyle>\u003ca:effectLst />\u003c/a:effectStyle>\u003ca:effectStyle>\u003ca:effectLst>\u003ca:outerShdw blurRad=\"57150\" dist=\"19050\" dir=\"5400000\">\u003ca:srgbClr val=\"000000\">\u003ca:alpha val=\"63000\" />\u003c/a:srgbClr>\u003c/a:outerShdw>\u003c/a:effectLst>\u003c/a:effectStyle>\u003c/a:effectStyleLst>\u003ca:bgFillStyleLst>\u003ca:solidFill>\u003ca:schemeClr val=\"phClr\" />\u003c/a:solidFill>\u003ca:solidFill>\u003ca:schemeClr val=\"phClr\">\u003ca:tint val=\"95000\" />\u003ca:satMod val=\"170000\" />\u003c/a:schemeClr>\u003c/a:solidFill>\u003ca:gradFill>\u003ca:gsLst>\u003ca:gs pos=\"0\">\u003ca:schemeClr val=\"phClr\">\u003ca:tint val=\"93000\" />\u003ca:shade val=\"98000\" />\u003ca:lumMod val=\"102000\" />\u003ca:satMod val=\"150000\" />\u003c/a:schemeClr>\u003c/a:gs>\u003ca:gs pos=\"50000\">\u003ca:schemeClr val=\"phClr\">\u003ca:tint val=\"98000\" />\u003ca:shade val=\"90000\" />\u003ca:lumMod val=\"103000\" />\u003ca:satMod val=\"130000\" />\u003c/a:schemeClr>\u003c/a:gs>\u003ca:gs pos=\"100000\">\u003ca:schemeClr val=\"phClr\">\u003ca:shade val=\"63000\" />\u003ca:satMod val=\"120000\" />\u003c/a:schemeClr>\u003c/a:gs>\u003c/a:gsLst>\u003ca:lin ang=\"5400000\" scaled=\"0\" />\u003c/a:gradFill>\u003c/a:bgFillStyleLst>\u003c/a:fmtScheme>\u003c/a:themeElements>\u003c/a:theme>","xl/sharedStrings.xml":"\u003c?xml version=\"1.0\" encoding=\"utf-8\"?>\u003cx:sst xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" />","xl/worksheets/sheet1.xml":"\u003c?xml version=\"1.0\" encoding=\"utf-8\"?>\u003cx:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">\u003cx:sheetViews>\u003cx:sheetView workbookViewId=\"0\">\u003cx:pane ySplit=\"3\" topLeftCell=\"A4\" activePane=\"bottomLeft\" state=\"frozen\" />\u003c/x:sheetView>\u003c/x:sheetViews>\u003cx:sheetFormatPr defaultRowHeight=\"15\" />\u003cx:cols>\u003cx:col min=\"1\" max=\"1\" width=\"7\" hidden=\"0\" customWidth=\"1\" />\u003cx:col min=\"2\" max=\"2\" width=\"25\" hidden=\"0\" customWidth=\"1\" />\u003cx:col min=\"3\" max=\"3\" width=\"24\" hidden=\"0\" customWidth=\"1\" />\u003cx:col min=\"4\" max=\"4\" width=\"22\" hidden=\"0\" customWidth=\"1\" />\u003cx:col min=\"5\" max=\"5\" width=\"56\" hidden=\"0\" customWidth=\"1\" />\u003cx:col min=\"6\" max=\"6\" width=\"13\" hidden=\"0\" customWidth=\"1\" />\u003cx:col min=\"7\" max=\"7\" width=\"5\" hidden=\"0\" customWidth=\"1\" />\u003cx:col min=\"8\" max=\"8\" width=\"15\" hidden=\"0\" customWidth=\"1\" />\u003cx:col min=\"9\" max=\"9\" width=\"13\" hidden=\"0\" customWidth=\"1\" />\u003cx:col min=\"10\" max=\"10\" width=\"13\" hidden=\"0\" customWidth=\"1\" />\u003cx:col min=\"11\" max=\"11\" width=\"17\" hidden=\"0\" customWidth=\"1\" />\u003cx:col min=\"12\" max=\"12\" width=\"65\" hidden=\"0\" customWidth=\"1\" />\u003c/x:cols>\u003cx:sheetData>\u003cx:row r=\"1\">\u003cx:c r=\"A1\" s=\"2\" t=\"str\">\u003cx:v>REKAP PRB · Januari 2027\u003c/x:v>\u003c/x:c>\u003cx:c r=\"B1\" s=\"2\" />\u003cx:c r=\"C1\" s=\"2\" />\u003cx:c r=\"D1\" s=\"2\" />\u003cx:c r=\"E1\" s=\"2\" />\u003cx:c r=\"F1\" s=\"2\" />\u003cx:c r=\"G1\" s=\"2\" />\u003cx:c r=\"H1\" s=\"2\" />\u003cx:c r=\"I1\" s=\"2\" />\u003cx:c r=\"J1\" s=\"2\" />\u003cx:c r=\"K1\" s=\"2\" />\u003cx:c r=\"L1\" s=\"2\" />\u003c/x:row>\u003cx:row r=\"2\">\u003cx:c r=\"A2\" s=\"1\" />\u003cx:c r=\"B2\" s=\"1\" />\u003cx:c r=\"C2\" s=\"1\" />\u003cx:c r=\"D2\" s=\"1\" />\u003cx:c r=\"E2\" s=\"1\" />\u003cx:c r=\"F2\" s=\"1\" />\u003cx:c r=\"G2\" s=\"1\" />\u003cx:c r=\"H2\" s=\"1\" />\u003cx:c r=\"I2\" s=\"1\" />\u003cx:c r=\"J2\" s=\"1\" />\u003cx:c r=\"K2\" s=\"1\" />\u003cx:c r=\"L2\" s=\"1\" />\u003c/x:row>\u003cx:row r=\"3\" ht=\"30\" customHeight=\"1\">\u003cx:c r=\"A3\" s=\"5\" t=\"str\">\u003cx:v>No.\u003c/x:v>\u003c/x:c>\u003cx:c r=\"B3\" s=\"5\" t=\"str\">\u003cx:v>Nama pasien\u003c/x:v>\u003c/x:c>\u003cx:c r=\"C3\" s=\"5\" t=\"str\">\u003cx:v>No. kartu\u003c/x:v>\u003c/x:c>\u003cx:c r=\"D3\" s=\"5\" t=\"str\">\u003cx:v>Diagnosa\u003c/x:v>\u003c/x:c>\u003cx:c r=\"E3\" s=\"5\" t=\"str\">\u003cx:v>Obat PRB\u003c/x:v>\u003c/x:c>\u003cx:c r=\"F3\" s=\"5\" t=\"str\">\u003cx:v>Kali per hari\u003c/x:v>\u003c/x:c>\u003cx:c r=\"G3\" s=\"5\" t=\"str\">\u003cx:v>×\u003c/x:v>\u003c/x:c>\u003cx:c r=\"H3\" s=\"8\" t=\"str\">\u003cx:v>Dosis per kali\u003c/x:v>\u003c/x:c>\u003cx:c r=\"I3\" s=\"5\" t=\"str\">\u003cx:v>Satuan\u003c/x:v>\u003c/x:c>\u003cx:c r=\"J3\" s=\"10\" t=\"str\">\u003cx:v>Jumlah\u003c/x:v>\u003c/x:c>\u003cx:c r=\"K3\" s=\"5\" t=\"str\">\u003cx:v>Satuan jumlah\u003c/x:v>\u003c/x:c>\u003cx:c r=\"L3\" s=\"5\" t=\"str\">\u003cx:v>Restriksi\u003c/x:v>\u003c/x:c>\u003c/x:row>\u003cx:row r=\"4\">\u003cx:c r=\"A4\" s=\"6\" t=\"n\">\u003cx:v>1\u003c/x:v>\u003c/x:c>\u003cx:c r=\"B4\" s=\"6\" t=\"str\" />\u003cx:c r=\"C4\" s=\"7\" t=\"str\" />\u003cx:c r=\"D4\" s=\"6\" t=\"str\" />\u003cx:c r=\"E4\" s=\"6\" t=\"str\" />\u003cx:c r=\"F4\" s=\"6\" t=\"str\" />\u003cx:c r=\"G4\" s=\"6\" t=\"str\" />\u003cx:c r=\"H4\" s=\"9\" t=\"str\" />\u003cx:c r=\"I4\" s=\"6\" t=\"str\" />\u003cx:c r=\"J4\" s=\"11\" t=\"str\" />\u003cx:c r=\"K4\" s=\"6\" t=\"str\" />\u003cx:c r=\"L4\" s=\"6\" t=\"str\" />\u003c/x:row>\u003c/x:sheetData>\u003cx:mergeCells>\u003cx:mergeCell ref=\"A1:L1\" />\u003c/x:mergeCells>\u003c/x:worksheet>","_rels/.rels":"\u003c?xml version=\"1.0\" encoding=\"utf-8\"?>\u003cRelationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\u003cRelationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"/xl/workbook.xml\" Id=\"R833c0fb224454f2f\" />\u003c/Relationships>","xl/_rels/workbook.xml.rels":"\u003c?xml version=\"1.0\" encoding=\"utf-8\"?>\u003cRelationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">\u003cRelationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"/xl/styles.xml\" Id=\"R3cdadf3e5c004c15\" />\u003cRelationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme\" Target=\"/xl/theme/theme1.xml\" Id=\"R1c4f04f2ad5c4187\" />\u003cRelationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings\" Target=\"/xl/sharedStrings.xml\" Id=\"R17453fa854814a8d\" />\u003cRelationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"/xl/worksheets/sheet1.xml\" Id=\"Rcfd87f66f2f54557\" />\u003c/Relationships>","[Content_Types].xml":"\u003c?xml version=\"1.0\" encoding=\"utf-8\"?>\u003cTypes xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">\u003cDefault Extension=\"xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\" />\u003cDefault Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\" />\u003cOverride PartName=\"/xl/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml\" />\u003cOverride PartName=\"/xl/theme/theme1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.theme+xml\" />\u003cOverride PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\" />\u003cOverride PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\" />\u003c/Types>"};
+function xmlText(value){
+ return String(value??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+}
+function zipFiles(files){
+ const enc=new TextEncoder(),chunks=[],central=[];let offset=0,centralSize=0;
+ const table=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=(n&1)?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+ function crc(b){let c=0xffffffff;for(const x of b)c=table[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+ function header(size,fields){const b=new Uint8Array(size),v=new DataView(b.buffer);for(const [at,val,width] of fields){if(width===2)v.setUint16(at,val,true);else v.setUint32(at,val,true)}return b}
+ for(const [name,text] of Object.entries(files)){
+  const n=enc.encode(name),b=enc.encode(text),c=crc(b);
+  const local=header(30,[[0,0x04034b50,4],[4,20,2],[10,0,2],[12,33,2],[14,c,4],[18,b.length,4],[22,b.length,4],[26,n.length,2]]);
+  const dir=header(46,[[0,0x02014b50,4],[4,20,2],[6,20,2],[12,0,2],[14,33,2],[16,c,4],[20,b.length,4],[24,b.length,4],[28,n.length,2],[42,offset,4]]);
+  chunks.push(local,n,b);central.push(dir,n);offset+=local.length+n.length+b.length;centralSize+=dir.length+n.length;
+ }
+ const count=Object.keys(files).length;
+ const end=header(22,[[0,0x06054b50,4],[8,count,2],[10,count,2],[12,centralSize,4],[16,offset,4]]);
+ return new Blob([...chunks,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function makeXlsx(records){
+ const parts={...XLSX_PARTS}, path='xl/worksheets/sheet1.xml';
+ let row=4, data='';
+ const numeric=(v)=>v!==''&&v!==null&&Number.isFinite(Number(v));
+ for(let i=0;i<records.length;i++){
+  const r=records[i];
+  for(const m of r.meds){
+   const values=[i+1,r.patient,r.card,r.diagnosis,m.name,m.freq,'×',m.dose,m.unit,m.qty,m.outunit,m.restriction];
+   const lines=Math.max(1,Math.ceil(m.name.length/49),Math.ceil(m.restriction.length/57),Math.ceil(r.patient.length/22),Math.ceil(r.diagnosis.length/19));
+   data+='<x:row r="'+row+'" ht="'+Math.min(409,Math.max(24,lines*17))+'" customHeight="1">';
+   values.forEach((v,j)=>{
+    const ref=String.fromCharCode(65+j)+row, style=j===2?7:j===7?9:j===9?11:6;
+    if([0,5,7,9].includes(j)&&numeric(v))data+='<x:c r="'+ref+'" s="'+style+'" t="n"><x:v>'+Number(v)+'</x:v></x:c>';
+    else data+='<x:c r="'+ref+'" s="'+style+'" t="str"><x:v>'+xmlText(v)+'</x:v></x:c>';
+   });
+   data+='</x:row>';row++;
+  }
+ }
+ const sheet=parts[path];
+ if(!/<x:row r="4"[\s\S]*?<\/x:sheetData>/.test(sheet))throw Error('Template Excel tidak sesuai');
+ parts[path]=sheet.replace(/<x:row r="4"[\s\S]*?<\/x:sheetData>/,()=>data+'</x:sheetData>');
+ return zipFiles(parts);
+}
+
+function download(data,name,type){
+ const blob=data instanceof Blob?data:new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+$('export').onclick=()=>{if(!records.length){$('status').textContent='Belum ada data untuk diunduh.';return}const error=validateLimits(records);if(error){$('status').textContent=error;$('status').classList.toggle('limitAlert',error.includes('melebihi'));return}download(makeXlsx(records),'Rekap_PRB_Januari_2027.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')};
+$('backup').onclick=()=>download(JSON.stringify({version:1,records}),'Cadangan_PRB_Januari_2027.json','application/json');
+$('restore').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(data.version!==1||!Array.isArray(data.records)||!data.records.every(validRecord))throw Error('Format cadangan tidak sesuai');
+  if(records.length&&!confirm('Ganti rekap saat ini dengan cadangan?'))return;
+  records=data.records.map(r=>({...r,id:newRecordId()}));saveLocal();clearForm();render();$('status').textContent='Cadangan berhasil dibuka.';
+ }catch(err){$('status').textContent='Cadangan tidak dapat dibuka.'}
+ finally{e.target.value=''}
+};
+function validRecord(r){return r&&['patient','card','diagnosis'].every(k=>typeof r[k]==='string')&&(r.id===undefined||typeof r.id==='string')&&(r.submitter===undefined||typeof r.submitter==='string')&&Array.isArray(r.meds)&&r.meds.length>0&&r.meds.length<=10&&r.meds.every(m=>['name','freq','dose','unit','qty','outunit','restriction'].every(k=>typeof m[k]==='string'))}
+const submitterEl=$('submitter');
+if(submitterEl){
+ try{submitterEl.value=localStorage.getItem(SUBMITTER_KEY)||''}catch(_){}
+ submitterEl.addEventListener('input',()=>{try{localStorage.setItem(SUBMITTER_KEY,submitterEl.value.trim())}catch(_){}});
+}
+if($('export')&&!isAdminView)$('export').hidden=true;
+loadLocal();
+$('ready').textContent='Form siap diisi · Tersimpan otomatis di browser';
+</script>
+</html>
